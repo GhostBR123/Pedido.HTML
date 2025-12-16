@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Juramento ❤</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffc0cb;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        #painel {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+        }
+
+        .area-botoes {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        #sim {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #nao {
+            background-color: #888;
+            color: white;
+            z-index: 100;
+        }
+
+        #mensagem {
+            display: none;
+        }
+
+        .texto-amor {
+            color: #ff4d6d;
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="painel">
+        <div id="conteudo">
+            <h1>Quer namorar comigo?</h1>
+            <div class="area-botoes">
+                <button id="sim" onclick="aceitou()">Sim</button>
+                <button id="nao" onmouseover="fugir()" onclick="fugir()">Não</button>
+            </div>
+        </div>
+
+        <div id="mensagem">
+            <div class="texto-amor">Te amo❤</div>
+            <p>... você é a garota mais incrível que já conheci.</p>
+        </div>
+    </div>
+
+    <audio id="audioPlayer" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <script>
+        const btnNao = document.getElementById('nao');
+        const musica = document.getElementById('audioPlayer');
+
+        function fugir() {
+            // Torna o botão flutuante
+            btnNao.style.position = 'fixed';
+            
+            // Calcula posições aleatórias dentro da tela
+            const x = Math.random() * (window.innerWidth - btnNao.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNao.offsetHeight);
+            
+            btnNao.style.left = x + 'px';
+            btnNao.style.top = y + 'px';
+        }
+
+        function aceitou() {
+            // Esconde a pergunta e mostra o sucesso
+            document.getElementById('conteudo').style.display = 'none';
+            document.getElementById('mensagem').style.display = 'block';
+            document.body.style.backgroundColor = "#ff4d6d";
+            
+            // Toca a música
+            musica.play().catch(function(error) {
+                console.log("Erro ao tocar música. Certifique-se que o arquivo musica.mp3 está na pasta.");
+                alert("O arquivo 'musica.mp3' não foi encontrado na pasta!");
+            });
+        }
+    </script>
+</body>
+</html>
